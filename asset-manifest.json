@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/My-packing-list/static/css/main.c6a58035.css",
+    "main.js": "/My-packing-list/static/js/main.c9449cab.js",
+    "index.html": "/My-packing-list/index.html",
+    "main.c6a58035.css.map": "/My-packing-list/static/css/main.c6a58035.css.map",
+    "main.c9449cab.js.map": "/My-packing-list/static/js/main.c9449cab.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c6a58035.css",
+    "static/js/main.c9449cab.js"
+  ]
+}
