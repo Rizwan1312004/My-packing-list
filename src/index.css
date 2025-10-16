@@ -1,13 +1,320 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url("https://fonts.googleapis.com/css2?family=Special+Elite&display=swap");
+
+:root {
+  --bg-main: #fdf6ec;
+  --text-main: #3e2c24;
+  --accent: #c94c4c;
+  --accent-secondary: #d6a96c;
+  --button-bg: #6b9080;
+  --button-hover: #a4c3b2;
+  --list-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --white: #ffffff;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-size: 2rem;
+  font-family: "Quicksand", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* for ::before stacking context */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  opacity: 0.08;
+  z-index: 0;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100vh;
+}
+
+.logo {
+  position: relative;
+  display: inline-block;
+  font-family: "Monoton", cursive;
+  font-size: clamp(2rem, 5vw, 4rem); /* responsive font size */
+  text-transform: uppercase;
+  text-align: center;
+  padding: 2% 4%;
+  background-color: var(--accent);
+  color: #fffaf0;
+  border: 4px double #fffaf0;
+  border-radius: 10px;
+  margin: 3% auto;
+  letter-spacing: 0.3rem;
+  text-shadow: 2px 2px var(--text-main);
+  box-shadow: 0 0 0 5px #fff8f0, 0 0 0 10px var(--accent-secondary),
+    5px 10px 25px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  animation: stampIn 1s ease-out forwards;
+  max-width: 90%;
+  word-wrap: break-word;
+}
+
+.logo span {
+  font-size: 0.9em;
+  margin-right: 1rem;
+  vertical-align: middle;
+  color: #fffaf0;
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  background-size: cover;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 10px;
+}
+
+@keyframes stampIn {
+  0% {
+    transform: scale(0.8) rotate(-2deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ---------- Add Form ---------- */
+.add-form {
+  background-color: var(--button-bg);
+  padding: 2.4rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(107, 144, 128, 0.6),
+    inset 0 0 8px rgba(255, 250, 240, 0.3);
+  font-family: "Monoton", cursive;
+  color: #fffaf0;
+  text-shadow: 1px 1px var(--text-main);
+}
+
+.add-form h3 {
+  font-size: 2.2rem;
+  margin-right: 1rem;
+  text-shadow: 1px 1px var(--text-main);
+}
+
+.add-form input,
+.add-form select,
+.add-form button {
+  background-color: #ffebb3;
+  color: #5a3e2b;
+  font-family: "Quicksand", sans-serif;
+  border: none;
+  border-radius: 100px;
+  padding: 1.2rem 2.4rem;
+  font-weight: 700;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 6px rgba(90, 62, 43, 0.15);
+}
+
+.add-form input:focus,
+.add-form select:hover,
+.add-form button:hover {
+  background-color: var(--accent-secondary);
+  color: #fffaf0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(214, 169, 108, 0.6);
+}
+
+.add-form button {
+  background-color: #76c7ad;
+  color: #fffaf0;
+  text-transform: uppercase;
+  font-family: "Monoton", cursive;
+}
+
+.add-form button:hover {
+  background-color: #64b39a;
+}
+
+/* ---------- List ---------- */
+.list {
+  background-color: transparent;
+  color: #ffebb3;
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  font-family: "Quicksand", sans-serif;
+  box-shadow: inset 0 0 50px rgba(255, 235, 179, 0.1);
+  border-radius: 1rem;
+}
+
+.list ul {
+  list-style: none;
+  width: 80%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.6rem;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  background-color: var(--button-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  color: whitesmoke;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 235, 179, 0.3);
+  padding: 1.2rem 1.6rem;
+  transition: background-color 0.3s ease;
+}
+
+.list li:hover {
+  background-color: #76c7ad;
+}
+.list li:hover span {
+  color: #c94c4c;
+}
+
+input[type="checkbox"] {
+  height: 3.6rem;
+  width: 3.6rem;
+  accent-color: var(--accent-secondary);
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #fffaf0;
+  box-shadow: 0 0 4px rgba(214, 169, 108, 0.5);
+}
+
+.list li button {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  padding: 0.6rem;
+  cursor: pointer;
+  color: #ffebb3;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.list li button:hover {
+  transform: scale(1.2);
+  color: var(--accent-secondary);
+}
+
+span {
+  color: var(--accent-secondary);
+}
+
+.list select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #ffebb3;
+  color: #5a3e2b;
+  font-family: "Quicksand", sans-serif;
+  font-size: 1.6rem;
+  padding: 0.8rem 3.2rem 0.8rem 1.2rem;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(90, 62, 43, 0.15);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  outline-offset: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg fill='%235a3e2b' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2rem;
+}
+
+.list select:hover,
+.list select:focus {
+  background-color: var(--accent-secondary);
+  color: #fffaf0;
+  outline: none;
+}
+
+/* ---------- Footer / Stats ---------- */
+.stats {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  font-family: "Special Elite", monospace;
+  font-size: 1.8rem;
+  background-color: var(--button-bg);
+  color: #fdf6ec;
+  text-align: center;
+  padding: 2rem 1rem;
+  letter-spacing: 1px;
+  border-top: 2px dashed #fffaf0;
+  border-bottom: 2px dashed #fffaf0;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+  text-shadow: 1px 1px var(--text-main);
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+  background-repeat: repeat;
+  background-size: auto;
+}
+
+.stats em {
+  font-style: normal;
+  color: #ffebb3;
+  font-weight: bold;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 5rem;
+    word-spacing: normal;
+  }
+
+  .add-form {
+    flex-direction: column;
+    padding: 2rem;
+  }
+
+  h3 {
+    margin: 0;
+    text-align: center;
+  }
+
+  .list ul {
+    width: 90%;
+  }
 }
